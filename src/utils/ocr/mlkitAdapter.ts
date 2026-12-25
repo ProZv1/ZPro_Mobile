@@ -1,4 +1,4 @@
-import { NativeModules } from 'react-native';
+﻿import { NativeModules } from 'react-native';
 import { hasArabicText } from '../nutritionUtils';
 import type { OcrRawBlock, OcrRawElement, OcrRawLine, OcrRecognitionResult } from './types';
 
@@ -110,7 +110,7 @@ function detectScript(text: string): 'latin' | 'arabic' | 'mixed' {
 
 /**
  * Resolves the linked Infinite Red ML Kit Expo module first (compiled into
- * the native Android APK via `@infinitered/react-native-mlkit-text-recognition`),
+ * the native Android APK via `@react-native-ml-kit/text-recognition`),
  * falling back cleanly to test hooks or legacy native modules if present.
  */
 function resolveMlkitRecognizer(): MlkitRecognizerFn | null {
@@ -126,11 +126,11 @@ function resolveMlkitRecognizer(): MlkitRecognizerFn | null {
 
   try {
     // eslint-disable-next-line @typescript-eslint/no-var-requires
-    const mlkitMod = require('@infinitered/react-native-mlkit-text-recognition') as {
-      recognizeText?: MlkitRecognizerFn;
-      default?: { recognizeText?: MlkitRecognizerFn };
+    const mlkitMod = require('@react-native-ml-kit/text-recognition') as {
+      recognize?: MlkitRecognizerFn;
+      default?: { recognize?: MlkitRecognizerFn };
     };
-    const fn = mlkitMod?.recognizeText ?? mlkitMod?.default?.recognizeText;
+    const fn = mlkitMod?.default?.recognize ?? mlkitMod?.recognize;
     if (typeof fn === 'function') {
       return fn;
     }
@@ -256,3 +256,5 @@ export function buildManualPasteOcrResult(text: string): OcrRecognitionResult {
     durationMs: 0,
   };
 }
+
+

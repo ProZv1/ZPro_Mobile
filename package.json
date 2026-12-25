@@ -1,7 +1,7 @@
 {
   "name": "zpro-mobile",
   "version": "1.0.0",
-  "description": "ZPro Mobile \u2014 Study Planner, Habit Tracker, Nutrition Studio & Offline Scanner (90Hz React Native + Expo)",
+  "description": "ZPro Mobile — Study Planner, Habit Tracker, Nutrition Studio & Offline Scanner (90Hz React Native + Expo)",
   "main": "index.ts",
   "private": true,
   "scripts": {
@@ -11,9 +11,8 @@
     "prebuild:android": "expo prebuild --platform android --clean"
   },
   "dependencies": {
-    "@infinitered/react-native-mlkit-core": "^3.0.0",
-    "@infinitered/react-native-mlkit-text-recognition": "^3.0.0",
     "@react-native-async-storage/async-storage": "1.23.1",
+    "@react-native-ml-kit/text-recognition": "^1.5.2",
     "expo": "~52.0.37",
     "expo-build-properties": "~0.13.3",
     "expo-camera": "~16.0.18",
