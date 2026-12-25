@@ -252,11 +252,9 @@ export const ScanHubView: React.FC<ScanHubViewProps> = ({
       <QuantityPickerModal
         mode={qtyMode}
         onClose={() => setQtyMode(null)}
-        onAddEntry={async (food, quantity, mealType, logDateISO) => {
-          await logFoodFromItem({ food, quantity, mealType, logDateISO });
-        }}
-        onUpdateEntry={updateLogEntryQuantity}
-        onDeleteEntry={deleteLogEntry}
+        onAddLog={logFoodFromItem}
+        onUpdateLogQuantity={updateLogEntryQuantity}
+        onDeleteLog={deleteLogEntry}
       />
     </View>
   );

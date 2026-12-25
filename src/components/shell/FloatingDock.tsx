@@ -25,7 +25,7 @@ interface FloatingDockProps {
 
 const DOCK_ITEMS: Array<{
   id: NavTab;
-  Icon: React.ComponentType<{ size?: number; color?: string; strokeWidth?: number }>;
+  Icon: React.ComponentType<any>;
 }> = [
   { id: 'planner', Icon: LayoutGrid },
   { id: 'today', Icon: Sparkles },
@@ -38,7 +38,7 @@ const DockItemButton: React.FC<{
   id: NavTab;
   label: string;
   active: boolean;
-  Icon: React.ComponentType<{ size?: number; color?: string; strokeWidth?: number }>;
+  Icon: React.ComponentType<any>;
   onPress: () => void;
 }> = ({ label, active, Icon, onPress }) => {
   const { palette } = useTheme();

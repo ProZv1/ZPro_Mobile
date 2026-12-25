@@ -26,7 +26,7 @@ export const OcrRawTextModal: React.FC<OcrRawTextModalProps> = ({
   parsed,
   onClose,
 }) => {
-  const { palette, theme } = useTheme();
+  const { palette, mode: theme } = useTheme();
   const { rowDirection, textAlign, t } = useI18n();
   const insets = useSafeAreaInsets();
   const [viewMode, setViewMode] = useState<'rows' | 'raw'>('rows');

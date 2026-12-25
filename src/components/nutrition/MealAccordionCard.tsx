@@ -30,7 +30,7 @@ import {
 
 const MEAL_ICONS: Record<
   MealType,
-  React.ComponentType<{ size?: number; color?: string; strokeWidth?: number }>
+  React.ComponentType<any>
 > = {
   breakfast: Coffee,
   lunch: UtensilsCrossed,

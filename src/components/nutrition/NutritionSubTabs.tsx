@@ -20,7 +20,7 @@ interface NutritionSubTabsProps {
 
 const SUB_TABS: Array<{
   id: NutritionSubTabId;
-  Icon: React.ComponentType<{ size?: number; color?: string; strokeWidth?: number }>;
+  Icon: React.ComponentType<any>;
   upcomingBadge?: string;
 }> = [
   { id: 'plan', Icon: Calendar },

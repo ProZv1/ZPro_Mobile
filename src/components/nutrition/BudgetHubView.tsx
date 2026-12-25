@@ -80,7 +80,7 @@ export const BudgetHubView: React.FC<BudgetHubViewProps> = ({
   const tabs: Array<{
     id: BudgetMode;
     label: string;
-    Icon: React.ComponentType<{ size?: number; color?: string; strokeWidth?: number }>;
+    Icon: React.ComponentType<any>;
   }> = [
     { id: 'overview', label: t.nutrition.budget.tabOverview, Icon: Layers },
     { id: 'shopping', label: t.nutrition.budget.tabShopping, Icon: ShoppingBag },

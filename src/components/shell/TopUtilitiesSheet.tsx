@@ -77,7 +77,7 @@ export const TopUtilitiesSheet: React.FC<TopUtilitiesSheetProps> = ({
   const themeOptions: Array<{
     id: ThemeMode;
     label: string;
-    Icon: React.ComponentType<{ size?: number; color?: string }>;
+    Icon: React.ComponentType<any>;
   }> = [
     { id: 'dark', label: t.themes.dark, Icon: Moon },
     { id: 'bw-dark', label: t.themes.bwDark, Icon: Contrast },

@@ -20,7 +20,7 @@ import type { Habit, SessionSlot } from '../../types/models';
 
 const SESSIONS: Array<{
   id: SessionSlot;
-  Icon: React.ComponentType<{ size?: number; color?: string; strokeWidth?: number }>;
+  Icon: React.ComponentType<any>;
 }> = [
   { id: 'morning', Icon: Sunrise },
   { id: 'afternoon', Icon: Sun },

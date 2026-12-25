@@ -73,7 +73,7 @@ export const BarcodeScannerView: React.FC<BarcodeScannerViewProps> = ({
   onAddManualBarcode,
   onSendBarcodeToOcr,
 }) => {
-  const { palette, theme } = useTheme();
+  const { palette, mode: theme } = useTheme();
   const { isRTL, rowDirection, textAlign, t } = useI18n();
   const { findTrackedFoodByBarcode } = useAppData();
 

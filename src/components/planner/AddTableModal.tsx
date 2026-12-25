@@ -33,7 +33,7 @@ interface AddTableModalProps {
 
 const TEMPLATE_LIST: Array<{
   type: TableType;
-  Icon: React.ComponentType<{ size?: number; color?: string; strokeWidth?: number }>;
+  Icon: React.ComponentType<any>;
   p9Badge?: boolean;
 }> = [
   { type: 'cycle', Icon: Repeat },
