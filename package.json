@@ -1,0 +1,43 @@
+{
+  "name": "zpro-mobile",
+  "version": "1.0.0",
+  "description": "ZPro Mobile \u2014 Study Planner, Habit Tracker, Nutrition Studio & Offline Scanner (90Hz React Native + Expo)",
+  "main": "index.ts",
+  "private": true,
+  "scripts": {
+    "start": "expo start",
+    "android": "expo run:android",
+    "typecheck": "tsc --noEmit",
+    "prebuild:android": "expo prebuild --platform android --clean"
+  },
+  "dependencies": {
+    "@infinitered/react-native-mlkit-core": "^3.0.0",
+    "@infinitered/react-native-mlkit-text-recognition": "^3.0.0",
+    "@react-native-async-storage/async-storage": "1.23.1",
+    "expo": "~52.0.37",
+    "expo-build-properties": "~0.13.3",
+    "expo-camera": "~16.0.18",
+    "expo-document-picker": "~13.0.2",
+    "expo-file-system": "~18.0.7",
+    "expo-haptics": "~14.0.1",
+    "expo-image-manipulator": "~13.0.5",
+    "expo-image-picker": "~16.0.1",
+    "expo-sharing": "~13.0.1",
+    "expo-splash-screen": "~0.29.22",
+    "expo-sqlite": "~15.0.6",
+    "expo-status-bar": "~2.0.1",
+    "expo-system-ui": "~4.0.8",
+    "lucide-react-native": "^0.469.0",
+    "react": "18.3.1",
+    "react-native": "0.76.7",
+    "react-native-gesture-handler": "~2.20.2",
+    "react-native-reanimated": "~3.16.7",
+    "react-native-safe-area-context": "4.12.0",
+    "react-native-svg": "15.8.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.2",
+    "@types/react": "~18.3.12",
+    "typescript": "~5.3.3"
+  }
+}
