@@ -1,0 +1,86 @@
+name: Build ZPro Mobile Android APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Optional release label (default: latest-apk)'
+        required: false
+        default: 'latest-apk'
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    name: Build Release APK (No Android Studio)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Cache Gradle & Android Build
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('package.json', 'app.json') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Generate native Android project (Expo Prebuild)
+        run: npx expo prebuild --platform android --non-interactive --clean
+
+      - name: Build Android Release APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+
+      - name: Rename output APK
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk ZPro-Mobile.apk
+          ls -lh ZPro-Mobile.apk
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZPro-Mobile-APK
+          path: ZPro-Mobile.apk
+          retention-days: 30
+
+      - name: Publish Direct-Download APK Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ github.event.inputs.release_tag || 'latest-apk' }}
+          name: "ZPro Mobile — Latest APK"
+          body: |
+            Direct-download Android APK built automatically via GitHub Actions (zero Android Studio required).
+            Download **ZPro-Mobile.apk** below directly on your phone and tap to install.
+          files: ZPro-Mobile.apk
+          make_latest: true
