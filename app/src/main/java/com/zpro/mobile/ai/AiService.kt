@@ -106,7 +106,7 @@ class AiService @Inject constructor(
             provider = prefs[providerKey]?.let { raw -> AiProviderPreset.entries.firstOrNull { it.wireValue == raw } } ?: AiProviderPreset.GROQ,
             baseUrl = prefs[baseUrlKey]?.trim()?.ifEmpty { null } ?: AiConfig.DEFAULT.baseUrl,
             model = prefs[modelKey]?.trim()?.ifEmpty { null } ?: AiConfig.DEFAULT.model,
-            apiKey = prefs[apiKeyKey] ?: "",
+            apiKey = prefs[apiKeyKey] ?: com.zpro.mobile.BuildConfig.GROQ_API_KEY,
             ttsEnabled = prefs[ttsEnabledKey] ?: false,
         )
     }

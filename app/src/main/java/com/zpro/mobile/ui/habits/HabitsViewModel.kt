@@ -81,6 +81,15 @@ class HabitsViewModel @Inject constructor(
         }
     }
 
+    fun renameHabit(id: String, name: String) {
+        if (name.isBlank()) return
+        viewModelScope.launch {
+            workspaceRepository.updateAppState(::createDefaultAppState) { s ->
+                s.copy(habits = s.habits.map { if (it.id == id) it.copy(name = name.trim()) else it })
+            }
+        }
+    }
+
     fun deleteHabit(habitId: String) {
         viewModelScope.launch {
             workspaceRepository.updateAppState(::createDefaultAppState) { state ->

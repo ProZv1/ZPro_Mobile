@@ -45,7 +45,6 @@ fun AnalyticsScreen(modifier: Modifier = Modifier, viewModel: AnalyticsViewModel
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Text(stringResource(R.string.tabTitles_analytics), color = palette.textPrimary, fontWeight = FontWeight.Bold, fontSize = 18.sp)
         }
         item {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -84,6 +83,16 @@ fun AnalyticsScreen(modifier: Modifier = Modifier, viewModel: AnalyticsViewModel
                 Text("This year", color = palette.textPrimary, fontWeight = FontWeight.SemiBold)
                 Spacer()
                 Text("${snap.yearStats.year} · ${snap.yearStats.totalYearCheckins} total check-ins", color = palette.textSecondary, fontSize = 12.sp)
+                androidx.compose.foundation.Canvas(Modifier.fillMaxWidth().height(56.dp)) {
+                    val w = size.width / snap.yearStats.weeks.size.coerceAtLeast(1)
+                    val h = size.height / 7
+                    snap.yearStats.weeks.forEachIndexed { x, week ->
+                        week.forEachIndexed { y, cell ->
+                            val color = if (cell.level.ordinal == 0) palette.ringTrack else palette.primaryBg.copy(alpha = cell.level.ordinal / 4f)
+                            drawRect(color, Offset(x * w, y * h), Size(w * 0.8f, h * 0.8f))
+                        }
+                    }
+                }
             }
         }
     }

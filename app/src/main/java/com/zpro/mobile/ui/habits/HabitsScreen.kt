@@ -46,6 +46,7 @@ import com.zpro.mobile.util.DateUtils
 fun HabitsScreen(modifier: Modifier = Modifier, viewModel: HabitsViewModel = hiltViewModel()) {
     val rows by viewModel.habitRows.collectAsState()
     val palette = ZProTheme.palette
+    var editing by remember { mutableStateOf<com.zpro.mobile.data.model.Habit?>(null) }
     var showAddDialog by remember { mutableStateOf(false) }
 
     Scaffold(
@@ -71,13 +72,12 @@ fun HabitsScreen(modifier: Modifier = Modifier, viewModel: HabitsViewModel = hil
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 item {
-                    Text(stringResource(R.string.tabTitles_habits), color = palette.textPrimary, fontWeight = FontWeight.Bold, fontSize = 18.sp)
                 }
                 items(rows, key = { it.habit.id }) { row ->
                     val token = palette.accent(row.habit.color)
                     SectionCard {
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                            Column(Modifier.weight(1f)) {
+                            Column(Modifier.weight(1f).clickable { editing = row.habit }) {
                                 Text(row.habit.name, color = palette.textPrimary, fontWeight = FontWeight.Medium)
                                 Text(
                                     "Streak ${row.streak}d · 30d rate ${row.ratePct}%",
@@ -101,6 +101,17 @@ fun HabitsScreen(modifier: Modifier = Modifier, viewModel: HabitsViewModel = hil
                 }
             }
         }
+    }
+
+    editing?.let { h ->
+        var name by remember(h.id) { mutableStateOf(h.name) }
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { editing = null },
+            title = { Text("Edit habit") },
+            text = { androidx.compose.material3.OutlinedTextField(name, { name = it }) },
+            confirmButton = { androidx.compose.material3.TextButton({ viewModel.renameHabit(h.id, name); editing = null }) { Text("Save") } },
+            dismissButton = { androidx.compose.material3.TextButton({ viewModel.deleteHabit(h.id); editing = null }) { Text("Delete") } },
+        )
     }
 
     if (showAddDialog) {

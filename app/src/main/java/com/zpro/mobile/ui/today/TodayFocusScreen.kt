@@ -1,5 +1,6 @@
 package com.zpro.mobile.ui.today
 
+import com.zpro.mobile.ui.common.MacroBars
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -47,7 +48,6 @@ fun TodayFocusScreen(modifier: Modifier = Modifier, viewModel: TodayViewModel = 
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Text(stringResource(R.string.tabTitles_today), color = palette.textPrimary, fontSize = 20.sp, fontWeight = FontWeight.Bold)
             Text(DateUtils.formatFriendlyDate(state.todayISO), color = palette.textSecondary, fontSize = 13.sp)
         }
 
@@ -59,7 +59,7 @@ fun TodayFocusScreen(modifier: Modifier = Modifier, viewModel: TodayViewModel = 
                         progress = if (goal != null && goal.calorieGoal > 0) (state.totals.calories / goal.calorieGoal).toFloat() else 0f,
                         ringColor = palette.caloriesRing,
                         trackColor = palette.ringTrack,
-                        modifier = Modifier.size(84.dp),
+                        modifier = Modifier.size(112.dp),
                         centerContent = {
                             Text("${state.totals.calories.roundToInt()}", color = palette.textPrimary, fontWeight = FontWeight.Bold, fontSize = 15.sp)
                         },
@@ -70,10 +70,7 @@ fun TodayFocusScreen(modifier: Modifier = Modifier, viewModel: TodayViewModel = 
                             "${state.totals.calories.roundToInt()} / ${goal?.calorieGoal?.roundToInt() ?: "—"} kcal",
                             color = palette.textPrimary, fontWeight = FontWeight.SemiBold,
                         )
-                        Text(
-                            "P ${state.totals.proteinGrams.roundToInt()}جم · C ${state.totals.carbsGrams.roundToInt()}جم · F ${state.totals.fatGrams.roundToInt()}جم",
-                            color = palette.textSecondary, fontSize = 12.sp,
-                        )
+                        MacroBars(state.totals, goal)
                     }
                 }
             }

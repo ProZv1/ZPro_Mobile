@@ -1,5 +1,11 @@
 package com.zpro.mobile.ui.theme
 
+import androidx.compose.material3.Typography
+import androidx.compose.material3.Shapes
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
@@ -66,6 +72,20 @@ fun ZProMobileTheme(
     }
 
     CompositionLocalProvider(LocalZProPalette provides palette) {
-        MaterialTheme(colorScheme = colorScheme, content = content)
+        val base = Typography()
+        MaterialTheme(
+            colorScheme = colorScheme,
+            typography = base.copy(
+                headlineMedium = base.headlineMedium.copy(fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.5).sp),
+            ),
+            shapes = Shapes(
+                extraSmall = RoundedCornerShape(14.dp),
+                small = RoundedCornerShape(14.dp),
+                medium = RoundedCornerShape(18.dp),
+                large = RoundedCornerShape(24.dp),
+                extraLarge = RoundedCornerShape(30.dp),
+            ),
+            content = content,
+        )
     }
 }

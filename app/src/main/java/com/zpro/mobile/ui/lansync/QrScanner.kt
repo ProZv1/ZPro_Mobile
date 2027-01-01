@@ -27,7 +27,7 @@ import java.util.concurrent.Executors
 @Suppress("DEPRECATION") // compose.ui's LocalLifecycleOwner, to avoid adding a dependency
 @OptIn(ExperimentalGetImage::class)
 @Composable
-fun QrScanner(onScanned: (String) -> Unit, onError: (String) -> Unit, modifier: Modifier = Modifier) {
+fun QrScanner(onScanned: (String) -> Unit, onError: (String) -> Unit, modifier: Modifier = Modifier, format: Int = Barcode.FORMAT_QR_CODE, vararg more: Int) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val currentOnScanned by rememberUpdatedState(onScanned)
@@ -38,7 +38,7 @@ fun QrScanner(onScanned: (String) -> Unit, onError: (String) -> Unit, modifier: 
         val executor = Executors.newSingleThreadExecutor()
         val mainExecutor = ContextCompat.getMainExecutor(context)
         val scanner = BarcodeScanning.getClient(
-            BarcodeScannerOptions.Builder().setBarcodeFormats(Barcode.FORMAT_QR_CODE).build(),
+            BarcodeScannerOptions.Builder().setBarcodeFormats(format, *more).build(),
         )
         val preview = Preview.Builder().build()
         val analysis = ImageAnalysis.Builder()

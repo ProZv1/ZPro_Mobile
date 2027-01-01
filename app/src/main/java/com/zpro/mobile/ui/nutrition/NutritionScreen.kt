@@ -1,5 +1,6 @@
 package com.zpro.mobile.ui.nutrition
 
+import com.zpro.mobile.ui.common.MacroBars
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -69,7 +70,6 @@ fun NutritionScreen(onScanLabel: () -> Unit, modifier: Modifier = Modifier, view
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item {
-                Text(stringResource(R.string.tabTitles_nutrition), color = palette.textPrimary, fontWeight = FontWeight.Bold, fontSize = 18.sp)
             }
             item {
                 SectionCard {
@@ -79,7 +79,7 @@ fun NutritionScreen(onScanLabel: () -> Unit, modifier: Modifier = Modifier, view
                             progress = if (goal != null && goal.calorieGoal > 0) (state.totals.calories / goal.calorieGoal).toFloat() else 0f,
                             ringColor = palette.caloriesRing,
                             trackColor = palette.ringTrack,
-                            modifier = Modifier.size(90.dp),
+                            modifier = Modifier.size(112.dp),
                             centerContent = {
                                 Text("${state.totals.calories.roundToInt()}", color = palette.textPrimary, fontWeight = FontWeight.Bold)
                             },
@@ -89,14 +89,13 @@ fun NutritionScreen(onScanLabel: () -> Unit, modifier: Modifier = Modifier, view
                                 "${state.totals.calories.roundToInt()} / ${goal?.calorieGoal?.roundToInt() ?: "—"} kcal",
                                 color = palette.textPrimary, fontWeight = FontWeight.SemiBold,
                             )
-                            Text(
-                                "P ${state.totals.proteinGrams.roundToInt()}جم · C ${state.totals.carbsGrams.roundToInt()}جم · F ${state.totals.fatGrams.roundToInt()}جم",
-                                color = palette.textSecondary, fontSize = 12.sp,
-                            )
+                            MacroBars(state.totals, goal)
                         }
                     }
                 }
             }
+
+            item { MealPlanCard() }
 
             MEAL_TYPE_ORDER.forEach { mealType ->
                 val entries = state.entriesByMeal[mealType].orEmpty()

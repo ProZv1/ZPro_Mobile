@@ -1,5 +1,15 @@
 package com.zpro.mobile.ui.nav
 
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.consumeWindowInsets
@@ -114,27 +124,26 @@ fun ZProNavHost() {
                 }
             }
         },
-        floatingActionButton = {
-            if (TABS.any { it.route == currentRoute }) {
-                // Raised so they stack above the screens' own "add" FABs.
-                Column(
-                    modifier = Modifier.padding(bottom = 72.dp),
-                    horizontalAlignment = Alignment.End,
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
+        topBar = {
+            TABS.firstOrNull { it.route == currentRoute }?.let { tab ->
+                Row(
+                    Modifier.fillMaxWidth().statusBarsPadding().padding(start = 20.dp, end = 8.dp, top = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    SmallFloatingActionButton(
-                        onClick = { navController.navigate(LAN_SYNC_ROUTE) { launchSingleTop = true } },
-                        containerColor = palette.surface,
-                        contentColor = palette.textPrimary,
-                    ) {
-                        Icon(Icons.Default.Sync, contentDescription = stringResource(R.string.lanSync_title))
-                    }
-                    SmallFloatingActionButton(
-                        onClick = { navController.navigate(AI_CHAT_ROUTE) { launchSingleTop = true } },
-                        containerColor = palette.primaryBg,
-                        contentColor = palette.primaryText,
-                    ) {
-                        Icon(Icons.Default.AutoAwesome, contentDescription = stringResource(R.string.ai_modalTitle))
+                    Text(
+                        stringResource(tab.labelRes),
+                        style = MaterialTheme.typography.headlineMedium,
+                        color = palette.textPrimary,
+                        modifier = Modifier.weight(1f),
+                    )
+                    listOf(
+                        Triple(AI_CHAT_ROUTE, Icons.Default.AutoAwesome, "AI assistant"),
+                        Triple(LAN_SYNC_ROUTE, Icons.Default.Sync, "Sync"),
+                        Triple("tools", Icons.Default.Settings, "Tools"),
+                    ).forEach { (route, icon, label) ->
+                        IconButton(onClick = { navController.navigate(route) { launchSingleTop = true } }) {
+                            Icon(icon, contentDescription = label, tint = palette.textSecondary)
+                        }
                     }
                 }
             }
@@ -143,6 +152,10 @@ fun ZProNavHost() {
     ) { padding ->
         NavHost(
             navController = navController,
+            enterTransition = { fadeIn(tween(250)) + slideInVertically(tween(250)) { it / 24 } },
+            exitTransition = { fadeOut(tween(150)) },
+            popEnterTransition = { fadeIn(tween(250)) },
+            popExitTransition = { fadeOut(tween(150)) },
             startDestination = TABS.first().route,
             modifier = Modifier.padding(padding),
         ) {
@@ -158,6 +171,7 @@ fun ZProNavHost() {
                     modifier = Modifier.consumeWindowInsets(padding).imePadding(),
                 )
             }
+            composable("tools") { com.zpro.mobile.ui.tools.ToolsScreen() }
             composable("analytics") { AnalyticsScreen() }
             composable(LAN_SYNC_ROUTE) {
                 LanSyncScreen(

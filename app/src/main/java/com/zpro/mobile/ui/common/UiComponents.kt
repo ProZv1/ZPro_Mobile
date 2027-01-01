@@ -1,5 +1,13 @@
 package com.zpro.mobile.ui.common
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.height
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.animateContentSize
+import androidx.compose.runtime.getValue
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -33,10 +41,11 @@ fun SectionCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
+            .animateContentSize()
+            .clip(RoundedCornerShape(22.dp))
             .background(palette.card)
-            .border(1.dp, palette.border, RoundedCornerShape(14.dp))
-            .padding(14.dp),
+            .then(if (palette.isBw || !palette.isDark) Modifier.border(1.dp, palette.border, RoundedCornerShape(22.dp)) else Modifier)
+            .padding(18.dp),
     ) {
         Column(content = content)
     }
@@ -64,7 +73,7 @@ fun StatusChip(status: TaskStatus, onClick: () -> Unit, modifier: Modifier = Mod
     Box(
         modifier = modifier
             .clip(RoundedCornerShape(50))
-            .background(bg)
+            .background(animateColorAsState(bg, label = "chip").value)
             .clickable(onClick = onClick)
             .padding(horizontal = 10.dp, vertical = 5.dp),
     ) {
@@ -94,6 +103,7 @@ fun MacroRing(
     centerContent: (@Composable () -> Unit)? = null,
 ) {
     val clamped = progress.coerceIn(0f, 1f)
+    val animated by androidx.compose.animation.core.animateFloatAsState(clamped, androidx.compose.animation.core.tween(700), label = "ring")
     Box(modifier = modifier, contentAlignment = Alignment.Center) {
         androidx.compose.foundation.Canvas(modifier = Modifier.fillMaxSize()) {
             val stroke = Stroke(width = strokeWidthDp.dp.toPx(), cap = StrokeCap.Round)
@@ -101,8 +111,34 @@ fun MacroRing(
             val topLeft = androidx.compose.ui.geometry.Offset((size.width - diameter) / 2f, (size.height - diameter) / 2f)
             val arcSize = Size(diameter, diameter)
             drawArc(color = trackColor, startAngle = -90f, sweepAngle = 360f, useCenter = false, topLeft = topLeft, size = arcSize, style = stroke)
-            drawArc(color = ringColor, startAngle = -90f, sweepAngle = 360f * clamped, useCenter = false, topLeft = topLeft, size = arcSize, style = stroke)
+            drawArc(color = ringColor, startAngle = -90f, sweepAngle = 360f * animated, useCenter = false, topLeft = topLeft, size = arcSize, style = stroke)
         }
         centerContent?.invoke()
+    }
+}
+
+/** Protein, carbs and fat as labelled progress bars in their ring colors. */
+@Composable
+fun MacroBars(totals: com.zpro.mobile.data.model.DailyTotals, goal: com.zpro.mobile.data.model.DailyMacroGoal?) {
+    val p = ZProTheme.palette
+    Column(Modifier.width(180.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        listOf(
+            listOf("Protein", totals.proteinGrams, goal?.proteinGoalGrams, p.proteinRing),
+            listOf("Carbs", totals.carbsGrams, goal?.carbsGoalGrams, p.carbsRing),
+            listOf("Fat", totals.fatGrams, goal?.fatGoalGrams, p.fatRing),
+        ).forEach { (name, value, target, color) ->
+            val v = value as Double
+            val t = target as Double?
+            val progress by animateFloatAsState(if (t != null && t > 0) (v / t).toFloat().coerceIn(0f, 1f) else 0f, label = "macro")
+            Column {
+                Text("$name ${v.toInt()} of ${t?.toInt() ?: 0} g", color = p.textSecondary, fontSize = 12.sp)
+                LinearProgressIndicator(
+                    progress = { progress },
+                    modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(50)),
+                    color = color as Color,
+                    trackColor = p.ringTrack,
+                )
+            }
+        }
     }
 }
