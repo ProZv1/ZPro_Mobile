@@ -1,3 +1,4 @@
+import java.util.Properties
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -12,7 +13,7 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        val local = java.util.Properties().apply { rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) } }
+        val local = Properties().apply { rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) } }
         buildConfigField("String", "GROQ_API_KEY", "\"${local.getProperty("GROQ_API_KEY", "")}\"")
         applicationId = "com.zpro.mobile"
         minSdk = 26
