@@ -22,6 +22,11 @@ jobs:
         with:
           gradle-version: '8.11.1'
 
+      - name: Add Groq key (empty if no secret is set)
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: echo "GROQ_API_KEY=$GROQ_API_KEY" > local.properties
+
       - name: Build Debug APK
         run: gradle assembleDebug --stacktrace
 
